@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIM COMPUTERS | Computer Education & Career Training Institute</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>Admissions Open for 2026–2027 Batches</span>
+        <span class="dot-sep">•</span>
+        <span>Mon – Sat: 8:00 AM – 7:30 PM</span>
+      </div>
+      <div class="top-bar-right">
+        <span id="dbStatusBadge" class="db-badge db-checking">
+          <span class="status-dot"></span>
+          <span id="dbStatusText">Checking MySQL...</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <div class="brand-mark" aria-hidden="true">AIM</div>
+        <div class="brand-text">
+          <strong>AIM COMPUTERS</strong>
+          <small>Institute of Computer Technology</small>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#register" class="nav-link">Register</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#records" class="nav-link">DB Workbench View</a>
+        <a href="#register" class="btn btn-primary btn-sm nav-cta">Enroll Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">ISO-Aligned Practical Training • 100% Lab Hands-On</div>
+          <h1>
+            Master Practical Computing at
+            <span class="highlight-brand">AIM COMPUTERS</span>
+          </h1>
+          <p class="hero-lead">
+            From foundational office automation and accounting (MS-Office, Tally, DTP, Photoshop)
+            to software engineering and databases (C, C++, JAVA, Python, Data Structures, ORACLE DBMS) —
+            build career-ready skills with guided lab sessions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">Explore 12 Courses</a>
+            <a href="#register" class="btn btn-accent">Register Online</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>12+</strong>
+              <span>Career Courses</span>
+            </div>
+            <div class="stat-box">
+              <strong>4</strong>
+              <span>Daily Lab Batches</span>
+            </div>
+            <div class="stat-box">
+              <strong>1:1</strong>
+              <span>Practical Mentoring</span>
+            </div>
+            <div class="stat-box">
+              <strong>MySQL</strong>
+              <span>Live DB Records</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="banner-card">
+            <div class="banner-card-header">
+              <span class="banner-tag">Official Institute Curriculum</span>
+              <span class="banner-live">Admissions Open</span>
+            </div>
+            <img
+              src="{{ url_for('static', filename='images/aim-banner.jpg') }}"
+              alt="AIM COMPUTERS Course Banner listing MS-Office, Photoshop, Tally, DTP, Web Designing, DCA/PGDCA, C, C++, JAVA, Python, Data Structures, and ORACLE DBMS"
+              class="banner-img"
+            />
+            <div class="banner-card-footer">
+              <span>Certified Diploma &amp; Programming Tracks</span>
+              <a href="#register">Apply Now →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why AIM COMPUTERS Strip -->
+    <section class="highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-icon">01</div>
+          <div>
+            <h3>Practical Lab First</h3>
+            <p>Dedicated desktop workstations with daily coding, design, and accounting lab practice.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">02</div>
+          <div>
+            <h3>Flexible Batch Timings</h3>
+            <p>Morning, midday, afternoon, and evening batches tailored for school, college, and working learners.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">03</div>
+          <div>
+            <h3>Project &amp; Exam Prep</h3>
+            <p>Real-world mini projects, GST billing simulations, and interview-oriented DSA &amp; SQL training.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Academic Programs</span>
+            <h2>Explore Our Courses</h2>
+            <p>Choose from job-oriented office, design, accounting, diploma, and programming courses.</p>
+          </div>
+          <div class="course-controls">
+            <input
+              type="search"
+              id="courseSearch"
+              class="search-input"
+              placeholder="Search course (e.g. Python, Tally, ORACLE)..."
+              aria-label="Search courses"
+            />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="categoryFilters" role="tablist" aria-label="Course Categories">
+          <button class="filter-btn active" data-category="All">All Courses (12)</button>
+          <button class="filter-btn" data-category="Office & Accounting">Office &amp; Accounting</button>
+          <button class="filter-btn" data-category="Design & Web">Design &amp; Web</button>
+          <button class="filter-btn" data-category="Diploma">Diploma</button>
+          <button class="filter-btn" data-category="Programming & DB">Programming &amp; DB</button>
+        </div>
+
+        <div id="coursesGrid" class="courses-grid">
+          <!-- Populated dynamically from /api/courses -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Registration Section -->
+    <section id="register" class="section section-tinted">
+      <div class="container register-layout">
+        <div class="register-info">
+          <span class="section-kicker">Student Admission Portal</span>
+          <h2>Register for a Course</h2>
+          <p>
+            Submit your admission details below. Every registration is validated and saved directly
+            into our MySQL database (<code>aim_computers_db.registrations</code>), ready to inspect in
+            <strong>MySQL Workbench</strong>.
+          </p>
+
+          <div class="info-checklist">
+            <div class="check-card">
+              <strong>Instant Registration Number</strong>
+              <span>Receive a unique <code>AIM-YYYY-XXXX</code> confirmation receipt immediately.</span>
+            </div>
+            <div class="check-card">
+              <strong>Stored in MySQL Workbench</strong>
+              <span>Records persist in <code>aim_computers_db.registrations</code> with timestamp &amp; status.</span>
+            </div>
+            <div class="check-card">
+              <strong>Flexible Fee &amp; Batch Options</strong>
+              <span>Choose morning, midday, afternoon, or evening lab slots.</span>
+            </div>
+          </div>
+
+          <div class="workbench-tip-box">
+            <h4>MySQL Workbench Query</h4>
+            <code>SELECT * FROM aim_computers_db.registrations ORDER BY registered_at DESC;</code>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Course Registration Form</h3>
+          <form id="registrationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regFullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="regFullName" name="full_name" required placeholder="e.g., Aarav Sharma" />
+              </div>
+
+              <div class="form-group">
+                <label for="regPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="regPhone" name="phone" required placeholder="e.g., +91 98765 43210" />
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="regEmail" name="email" required placeholder="e.g., student@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="regCourse">Select Course <span class="req">*</span></label>
+                <select id="regCourse" name="course_name" required>
+                  <option value="">-- Choose a Course --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="regBatch">Preferred Batch Timing <span class="req">*</span></label>
+                <select id="regBatch" name="batch_timing" required>
+                  <option value="">-- Select Batch Timing --</option>
+                  <option value="Morning (8:00 AM - 10:00 AM)">Morning (8:00 AM - 10:00 AM)</option>
+                  <option value="Midday (11:00 AM - 1:00 PM)">Midday (11:00 AM - 1:00 PM)</option>
+                  <option value="Afternoon (2:00 PM - 4:00 PM)">Afternoon (2:00 PM - 4:00 PM)</option>
+                  <option value="Evening (5:00 PM - 7:00 PM)">Evening (5:00 PM - 7:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="regQualification">Education Qualification</label>
+                <select id="regQualification" name="education_qualification">
+                  <option value="">-- Optional --</option>
+                  <option value="10th Pass">10th Pass</option>
+                  <option value="12th / Higher Secondary">12th / Higher Secondary</option>
+                  <option value="Undergraduate / Pursuing">Undergraduate / Pursuing</option>
+                  <option value="Graduate">Graduate</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                  <option value="Working Professional">Working Professional</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="regGender">Gender</label>
+                <select id="regGender" name="gender">
+                  <option value="">-- Optional --</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="regAddress">City / Address</label>
+                <input type="text" id="regAddress" name="address" placeholder="Street, Area, City" />
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="regNotes">Learning Goals / Notes</label>
+                <textarea id="regNotes" name="notes" rows="2" placeholder="Any questions or prior experience?"></textarea>
+              </div>
+            </div>
+
+            <div id="regAlert" class="alert hidden" role="alert"></div>
+
+            <div id="regReceipt" class="receipt-box hidden">
+              <div class="receipt-head">
+                <strong>Registration Confirmed &amp; Saved to MySQL</strong>
+                <span id="receiptRegNo" class="receipt-badge"></span>
+              </div>
+              <div id="receiptDetails" class="receipt-details"></div>
+            </div>
+
+            <button type="submit" id="regSubmitBtn" class="btn btn-primary btn-full">
+              Complete Registration &amp; Save to MySQL
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Get In Touch</span>
+            <h2>Contact AIM COMPUTERS</h2>
+            <p>Have questions about course fees, demo classes, or batch schedules? Reach out to our counseling desk.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <div class="contact-card">
+              <h3>Institute Campus</h3>
+              <p>AIM COMPUTERS Training Center<br />2nd Floor, Vidya Complex, Main Road<br />City Center — 500001</p>
+            </div>
+            <div class="contact-card">
+              <h3>Phone &amp; Admissions Desk</h3>
+              <p><strong>Phone:</strong> +91 98765 43210<br /><strong>Office:</strong> +91 040-2345-6789</p>
+            </div>
+            <div class="contact-card">
+              <h3>Email &amp; Hours</h3>
+              <p><strong>Email:</strong> admissions@aimcomputers.edu.in<br /><strong>Hours:</strong> Mon – Sat, 8:00 AM – 7:30 PM</p>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Send an Inquiry</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Your Name <span class="req">*</span></label>
+                  <input type="text" id="contactName" name="name" required placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">Phone Number</label>
+                  <input type="tel" id="contactPhone" name="phone" placeholder="Optional phone number" />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="contactEmail" name="email" required placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="contactSubject">Subject <span class="req">*</span></label>
+                  <input type="text" id="contactSubject" name="subject" required placeholder="e.g., Fee inquiry for DCA / JAVA" />
+                </div>
+                <div class="form-group form-group-full">
+                  <label for="contactMessage">Message <span class="req">*</span></label>
+                  <textarea id="contactMessage" name="message" rows="4" required placeholder="Write your question here..."></textarea>
+                </div>
+              </div>
+
+              <div id="contactAlert" class="alert hidden" role="alert"></div>
+
+              <button type="submit" id="contactSubmitBtn" class="btn btn-accent btn-full">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live MySQL Workbench Records Viewer -->
+    <section id="records" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Database Verification</span>
+            <h2>Live MySQL Records (<code>aim_computers_db</code>)</h2>
+            <p>Real-time view of rows stored in your MySQL database — identical to what appears in MySQL Workbench.</p>
+          </div>
+          <button id="refreshRecordsBtn" class="btn btn-outline btn-sm">Refresh Records</button>
+        </div>
+
+        <div class="records-tabs">
+          <button class="tab-btn active" data-tab="registrations">
+            Student Registrations (<span id="regCount">0</span>)
+          </button>
+          <button class="tab-btn" data-tab="contacts">
+            Contact Messages (<span id="contactCount">0</span>)
+          </button>
+        </div>
+
+        <div id="recordsAlert" class="alert hidden"></div>
+
+        <div id="registrationsPanel" class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reg. No</th>
+                  <th>Student Name</th>
+                  <th>Course</th>
+                  <th>Batch Timing</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Qualification</th>
+                  <th>Registered At</th>
+                </tr>
+              </thead>
+              <tbody id="registrationsTableBody">
+                <tr><td colspan="8" class="empty-cell">Loading registrations...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="contactsPanel" class="table-card hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Sent At</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody">
+                <tr><td colspan="7" class="empty-cell">Loading contact inquiries...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">AIM COMPUTERS</div>
+        <p>Empowering students with practical office, design, accounting, programming, and database skills.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular Courses</h4>
+        <ul>
+          <li><a href="#courses">MS - Office &amp; Tally</a></li>
+          <li><a href="#courses">Photoshop &amp; DTP</a></li>
+          <li><a href="#courses">C, C++, JAVA &amp; Python</a></li>
+          <li><a href="#courses">DCA / PGDCA &amp; ORACLE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 AIM COMPUTERS. All rights reserved.</span>
+        <span>Database: MySQL (<code>aim_computers_db</code>)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
